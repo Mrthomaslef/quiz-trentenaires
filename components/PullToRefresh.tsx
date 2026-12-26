@@ -111,10 +111,10 @@ export default function PullToRefresh() {
     };
   }, [refreshing]);
 
-  const ready = pull >= 66;
-
   return (
     <div
+      id="ptr-indicator"
+      aria-hidden="true"
       style={{
         position: "fixed",
         top: "env(safe-area-inset-top, 0px)",
@@ -133,22 +133,21 @@ export default function PullToRefresh() {
     >
       <div
         style={{
-          display: "inline-flex",
+          display: "flex",
           alignItems: "center",
-          gap: "8px",
-          padding: "6px 14px",
+          justifyContent: "center",
+          flexShrink: 0,
+          width: "36px",
+          height: "36px",
           borderRadius: "999px",
           background: "rgba(15, 23, 42, 0.92)",
           border: "1px solid rgba(255, 255, 255, 0.15)",
-          color: "#F8FAFC",
-          fontSize: "12px",
-          fontWeight: 600,
           boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45)",
         }}
       >
         <svg
-          width="15"
-          height="15"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="#FACC15"
@@ -157,23 +156,12 @@ export default function PullToRefresh() {
           strokeLinejoin="round"
           className={refreshing ? "animate-spin" : ""}
           style={{
-            transform: !refreshing && ready ? "rotate(180deg)" : "rotate(0deg)",
-            transition: "transform 0.15s ease",
+            transform: refreshing ? undefined : `rotate(${pull * 3}deg)`,
+            transition: dragging ? "none" : "transform 0.15s ease",
           }}
         >
-          {refreshing ? (
-            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          ) : (
-            <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          )}
+          <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
-        <span>
-          {refreshing
-            ? "Actualisation..."
-            : ready
-            ? "Relâcher pour actualiser"
-            : "Tirer pour actualiser"}
-        </span>
       </div>
     </div>
   );
